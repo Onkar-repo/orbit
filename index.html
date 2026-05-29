@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html> 
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="generator" content="RocketCake">
+	<title>Orbit</title>
+	<link rel="stylesheet" type="text/css" href="index_html.css?h=48772a6c">
+</head>
+
+
+<!-- Include SMTP.js library -->
+   
+<script src="https://smtpjs.com/v3/smtp.js"></script>
+
+
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "Uze0LHi9T0H8BuYmY",
+      });
+   })();
+</script>
+
+
+
+<script>
+
+
+
+
+
+
+function doSubmit()
+{
+if (document.getElementById("edit_1abba20d").value =="")
+{alert("Enter your name.");document.getElementById("edit_1abba20d").focus();}
+else if(document.getElementById("combo_2aae4aae").value =="00")
+{alert("Select the topic.");document.getElementById("combo_2aae4aae").focus();}
+else if(document.getElementById("combo_44c6c9cc").value =="0")
+{alert("Select the question.");document.getElementById("combo_44c6c9cc").focus();}
+else if(document.getElementById("label_593f5171").innerText=="")
+{alert("Choose horary number."); document.getElementById("button_65e5c569").focus();}
+else
+{
+alert("Ready to submit the data.");
+
+let params = {
+name : document.getElementById("edit_1abba20d").value,
+to_email : "onkarkulak@gmail.com",
+title : "KP Horary - " + document.getElementById("label_593f5171").innerText,
+message : document.getElementById("combo_44c6c9cc").value
+}
+emailjs.send("service_vg8q5r9","template_fkq4cig",params).then(alert("Data submitted. Refresh to submit another one."));
+
+//alert(document.getElementById("edit_1abba20d").value);
+//alert(document.getElementById("combo_2aae4aae").value);
+//alert(document.getElementById("combo_44c6c9cc").value);
+//alert(document.getElementById("label_593f5171").innerText);
+
+document.getElementById("button_27858737").style.visibility = "hidden";
+document.getElementById("edit_1abba20d").disabled = true;
+document.getElementById("combo_2aae4aae").disabled = true;
+document.getElementById("combo_44c6c9cc").disabled = true;
+//alert("Data submitted. Refresh to submit another one.");
+}
+}
+function getRandomNumber(min, max) {
+  // Ensure min and max are integers for consistent behavior with Math.floor
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  // Generate a random integer between min (inclusive) and max (inclusive)
+  document.getElementById("label_593f5171").innerText = Math.floor(Math.random() * (max - min + 1)) + min;
+  document.getElementById("button_65e5c569").style.visibility = "hidden";
+}
+
+function callUpdate()
+{
+var selectElement = document.getElementById("combo_44c6c9cc");
+  for (var i = selectElement.options.length - 1; i >= 0; i--) {
+  selectElement.remove(i);
+  }
+document.getElementById("combo_44c6c9cc").add(new Option('Select Question', '0'));
+
+if(document.getElementById("combo_2aae4aae").value=="Health")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get cured from a disease?', 'When will I get cured from a disease?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Finance")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('Do I have to pay a compensation?', 'Do I have to pay a compensation?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I invest in any kind of gambling?', 'Should I invest in any kind of gambling?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I get a compensation?', 'Will I get a compensation?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost money?', 'When will I find my lost money?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost jewelry?', 'When will I find my lost jewelry?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I be financially good?', 'When will I be financially good?'));
+}
+
+else if(document.getElementById("combo_2aae4aae").value=="Family")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('Is my family reunion possible?', 'Is my family reunion possible?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I have a good servant?', 'Will I have a good servant?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost son/daughter?', 'When will I find my lost son/daughter?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost mother?', 'When will I find my lost mother?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost father?', 'When will I find my lost father?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost husband/wife?', 'When will I find my lost husband/wife?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost vehicle?', 'When will I find my lost vehicle?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I find my lost document?', 'When will I find my lost document?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Travel")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('Should I go for a long journey?', 'Should I go for a long journey?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Property")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('Should I purchase a desired property?', 'Should I purchase a desired property?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I get inherited property?', 'Can I get inherited property?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get a good tenant for my property?', 'When will I get a good tenant for my property?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I sell my property?', 'Should I sell my property?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I give my property for a rent?', 'Should I give my property for a rent?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I lose my property in a raid?', 'Will I lose my property in a raid?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Children")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('When will I have a child? (Female Qustioner Only)', 'When will I have a child? (Female Qustioner Only)'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I have a specific  boy/girl child? (Female Qustioner Only)', 'Will I have a specific  boy/girl child? (Female Qustioner Only)'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Victory")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get a loan?', 'When will I get a loan?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I win an election?', 'Can I win an election?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I win a court case?', 'Can I win a court case?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I win a competition?', 'Can I win a competition?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Marriage")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get married?', 'When will I get married?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will my marital life be good?', 'When will my marital life be good?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I go for a second marriage?', 'Should I go for a second marriage?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I marry with a desired partner?', 'Can I marry with a desired partner?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Spirituality")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('Can I have a progress on a spiritual path?', 'Can I have a progress on a spiritual path?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Profession")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get a job?', 'When will I get a job?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I get a transfer in my job?', 'Will I get a transfer in my job?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I give a loan?', 'Should I give a loan?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I become debt free?', 'When will I become debt free?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I do a business?', 'Can I do a business?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I have a business partner?', 'Can I have a business partner?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will my business partnership end?', 'When will my business partnership end?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Which professions will suite me?', 'Which professions will suite me?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get a promotion?', 'When will I get a promotion?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I have to face for a demotion or a suspension?', 'Will I have to face for a demotion or a suspension?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I change my job?', 'Should I change my job?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I change my business?', 'Should I change my business?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Education")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('Which educational streams will suite me?', 'Which educational streams will suite me?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I pass in the exam?', 'Will I pass in the exam?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will I get an admission in a desired institute?', 'Will I get an admission in a desired institute?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Can I get a scholarship?', 'Can I get a scholarship?'));
+}
+else if(document.getElementById("combo_2aae4aae").value=="Other")
+{
+document.getElementById("combo_44c6c9cc").add(new Option('What kind of punishment will I get?', 'What kind of punishment will I get?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Which crop should I harvest?', 'Which crop should I harvest?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will there be a successful table talk?', 'Will there be a successful table talk?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Is this news true?', 'Is this news true?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Should I apply for a tender?', 'Should I apply for a tender?'));
+document.getElementById("combo_44c6c9cc").add(new Option('When will I get a certificate?', 'When will I get a certificate?'));
+document.getElementById("combo_44c6c9cc").add(new Option('Will my wish come true?', 'Will my wish come true?'));
+}
+}
+
+</script>
+<body onLoad='document.getElementById("edit_1abba20d").focus()'>
+<div class="textstyle1">
+  <label id="label_e4bf9ac">
+    <div id="label_e4bf9ac_padding" >
+      <div class="textstyle2">
+<img src="rc_images/yoga_pose_png_transparent_photo.png" width="1507" height="1027" id="img_5d7cbe12" alt="" title="" /><span class="textstyle3"><br/>OrBiT</span>        </div>
+      <div style="clear:both"></div>
+      </div>
+    </label>
+  <span class="textstyle4"><br/></span>
+<label id="label_7d1752af"><div id="label_7d1752af_padding" >Astrological Consultation</div></label>  <span class="textstyle5"><br/><br/>   </span>
+  <label id="label_63851a2">
+    <div class="textstyle1">
+      <span class="textstyle5"> Fill Below Details </span>
+      <span class="textstyle4">- </span>
+      </div>
+    </label>
+  <span class="textstyle5"><br/><br/>  </span>
+<label id="label_3984735a"> Name  </label>  <span class="textstyle4">          </span>
+<input type="text" value="" title="" name="TextName"  id="edit_1abba20d" >
+  <span class="textstyle5"><br/><br/>  </span>
+<label id="label_7912be8c"> Topic </label>  <span class="textstyle4">       </span>
+<select name="ComboTopic" title=""  id="combo_2aae4aae" onChange="callUpdate()">
+<option value="00">Select Topic</option>
+        <option value="Health">Health</option>
+        <option value="Finance">Finance</option>
+		<option value="Family">Family</option>
+		<option value="Travel">Travel</option>
+		<option value="Property">Property</option>
+		<option value="Children">Children</option>
+		<option value="Victory">Victory</option>
+		<option value="Marriage">Marriage</option>
+		<option value="Spirituality">Spirituality</option>
+		<option value="Profession">Profession</option>
+		<option value="Education">Education</option>
+		<option value="Other">Other</option>
+</select>
+  <span class="textstyle4"><br/><br/> </span>
+<label id="label_21c46e0d"> Question </label>  <span class="textstyle4">   </span>
+<select name="ComboQuestion" title=""  id="combo_44c6c9cc" >
+<option value="0">Select Question</option>
+</select>
+  <span class="textstyle4"><br/><br/>  </span>
+<label id="label_46b0c69c"> Horary</label>  <span class="textstyle4">      </span>
+<label id="label_593f5171"></label>  <span class="textstyle4">                                  </span>
+  <div id="button_65e5c569" onClick="getRandomNumber(1,249)" onMouseOver="document.getElementById('button_65e5c569').style.cursor = 'pointer'">
+    <div class="vcenterstyle1"><div class="vcenterstyle2">      <div class="textstyle2">
+        <span class="textstyle6">Choose</span>
+        </div>
+      </div></div>
+    </div>
+  <span class="textstyle4"><br/><br/>                  </span>
+  <div id="button_27858737" onClick="doSubmit()" onMouseOver="document.getElementById('button_27858737').style.cursor = 'pointer'">
+    <div class="vcenterstyle1"><div class="vcenterstyle2">      <div class="textstyle2">
+        <span class="textstyle6">Submit</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</body>
+</html>
